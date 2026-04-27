@@ -39,6 +39,21 @@ Normal `@v [question]` calls resume the same Codex thread when they are run from
 pane. The pane-to-thread mapping is stored under the user cache directory. Set `ATV_CACHE_DIR` to
 override that location.
 
+## Terminal support
+
+`atv` currently supports WezTerm only.
+
+The pane text capture depends on `wezterm cli get-text`, which is a WezTerm-specific feature.
+WezTerm panes keep both the PTY and the interpreted screen/scrollback state, and WezTerm exposes
+that state through its API and CLI. `wezterm cli get-text` is the command `atv` uses to print a
+pane's textual content to stdout.
+
+There is no shared terminal standard that lets a tool ask any terminal emulator for the current
+screen text. Terminal emulators generally read byte streams and control sequences from a PTY, then
+render their own screen state. How, or whether, that rendered state can be read back from outside
+the terminal is up to each terminal implementation. Supporting another terminal would therefore
+require a terminal-specific screen/scrollback capture path similar to WezTerm's `get-text`.
+
 ## Environment
 
 - `ATV_WEZTERM_CLI`: Optional path or command name for the WezTerm CLI.
